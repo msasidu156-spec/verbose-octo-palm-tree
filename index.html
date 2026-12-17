@@ -1,199 +1,458 @@
 <!DOCTYPE html>
-<html lang="si" class="scroll-smooth">
+<html lang="si">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ලංකා සතොස - පදවිය | Lanka Sathosa - Padaviya</title>
-<link rel="icon" type="image/png" href="logo.png" />
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
-<script>
-tailwind.config = {
-theme: {
-extend: {
-colors: { sathosa: { red: '#C8102E', darkRed: '#9E0B22', gold: '#F5A623', amber: '#FFF7E6', cream: '#FAFAF8' } },
-fontFamily: { sans: ['"Noto Sans Sinhala"', 'Inter', 'sans-serif'] }
-}
-}
-};
-</script>
-<style>
-body { font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; background: #FAFAF8; }
-.no-scrollbar::-webkit-scrollbar { display: none; }
-.no-scrollbar { scrollbar-width: none; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ලංකා සතොස — පදවිය ශාඛාව | Lanka Sathosa Padaviya</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans Sinhala', 'Inter', sans-serif; }
+    .bg-sathosa { background-color: #C8102E; }
+    .text-sathosa { color: #C8102E; }
+    .border-sathosa { border-color: #C8102E; }
+  </style>
 </head>
-<body class="antialiased">
+<body class="bg-slate-50 text-slate-800">
 
-<!-- TOP BAR -->
-<div class="bg-[#9E0B22] text-white text-xs sm:text-sm py-2 px-4">
-<div class="max-w-7xl mx-auto flex justify-between gap-2">
-<div class="flex items-center gap-2">
-<i data-lucide="map-pin" class="w-4 h-4 text-[#F5A623]"></i>
-<span>ලංකා සතොස — පදවිය ශාඛාව (අනුරාධපුර)</span>
-</div>
-<a href="tel:1998" class="font-medium flex items-center gap-1">
-<i data-lucide="phone-call" class="w-3.5 h-3.5 text-[#F5A623]"></i>
-ක්ෂණික ඇමතුම්: 1998
-</a>
-</div>
-</div>
+  <!-- Top Bar -->
+  <div class="bg-slate-900 text-amber-300 text-xs py-1.5 px-4 text-center font-medium" id="topBar">
+    පදවිය ශාඛාව ආරම්භය: 2021/11/18 &nbsp;|&nbsp; හොට්ලයින්: 1998 &nbsp;|&nbsp; Cash on Delivery (COD) පහසුකම
+  </div>
 
-<!-- NAVBAR -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b shadow-sm">
-<div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-<a href="#home" class="flex items-center gap-2.5 shrink-0">
-<img src="logo.png" alt="ලංකා සතොස - පදවිය" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-[#F5A623] shadow-sm bg-white" />
-<div class="leading-tight">
-<div class="font-extrabold text-base sm:text-lg text-[#C8102E]">ලංකා සතොස</div>
-<div class="text-xs font-semibold text-gray-600">පදවිය ශාඛාව</div>
-</div>
-</a>
-<nav class="hidden md:flex gap-6 text-sm font-semibold text-gray-700">
-<a href="#home" class="hover:text-[#C8102E]">මුල් පිටුව</a>
-<a href="#products" class="hover:text-[#C8102E]">භාණ්ඩ</a>
-<a href="#packs" class="hover:text-[#C8102E]">සහන මලු</a>
-<a href="#about" class="hover:text-[#C8102E]">ශාඛා තොරතුරු</a>
-<a href="#contact" class="hover:text-[#C8102E]">සම්බන්ධ වන්න</a>
-</nav>
-<div class="flex items-center gap-2">
-<button id="langToggleBtn" class="px-3 py-1.5 rounded-lg border bg-gray-50 text-xs sm:text-sm font-semibold flex items-center gap-1.5">
-<i data-lucide="languages" class="w-4 h-4 text-[#C8102E]"></i>
-<span id="langToggleLabel">English</span>
-</button>
-<button id="openCartBtn" class="relative px-3.5 py-2 rounded-xl bg-[#C8102E] text-white text-sm font-semibold flex items-center gap-2">
-<i data-lucide="shopping-cart" class="w-4 h-4"></i>
-<span class="hidden sm:inline">බඩු ලැයිස්තුව</span>
-<span id="cartCountBadge" class="min-w-[1.25rem] h-5 px-1 rounded-full bg-[#F5A623] text-gray-900 text-xs font-bold flex items-center justify-center">0</span>
-</button>
-<button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border"><i data-lucide="menu" class="w-5 h-5"></i></button>
-</div>
-</div>
-<div id="mobileMenu" class="hidden md:hidden border-t px-4 py-3 space-y-2 text-sm font-semibold">
-<a href="#home" class="block">මුල් පිටුව</a>
-<a href="#products" class="block">භාණ්ඩ</a>
-<a href="#packs" class="block">සහන මලු</a>
-<a href="#about" class="block">ශාඛා තොරතුරු</a>
-<a href="#contact" class="block">සම්බන්ධ වන්න</a>
-</div>
-</header>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#home" class="flex items-center gap-2.5">
+        <img src="images/logo.jpg" alt="Lanka Sathosa" class="w-10 h-10 rounded-full object-cover border border-amber-400"
+             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+        <div class="hidden w-10 h-10 rounded-full bg-sathosa text-amber-300 font-extrabold flex items-center justify-center text-sm">LS</div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sathosa text-base md:text-lg" data-si="ලංකා සතොස" data-en="Lanka Sathosa">ලංකා සතොස</div>
+          <div class="text-[11px] text-slate-500 font-semibold" data-si="පදවිය ශාඛාව" data-en="Padaviya Outlet">පදවිය ශාඛාව</div>
+        </div>
+      </a>
 
-<!-- HERO -->
-<section id="home" class="bg-gradient-to-br from-gray-950 via-red-950 to-gray-900 py-16 sm:py-20">
-<div class="max-w-7xl mx-auto px-4 grid lg:grid-cols-2 gap-10 items-center">
-<div class="space-y-5">
-<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5A623]/20 border border-[#F5A623]/40 text-[#F5A623] text-xs font-semibold">
-<i data-lucide="shield-check" class="w-4 h-4"></i> රාජ්‍ය වෙළඳ ජාලයේ විශ්වාසනීය සේවාව
-</span>
-<h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">ලංකා සතොස — පදවිය ශාඛාව</h1>
-<p class="text-gray-200">පදවිය ජනතාවගේ දෛනික අත්‍යවශ්‍ය ආහාර ද්‍රව්‍ය, සහල්, වියළි ආහාර සහ නැවුම් ගොවි නිෂ්පාදන සාධාරණ සහන මිලට එකම වහලක් යටින්.</p>
-<div class="flex flex-wrap gap-3">
-<a href="#products" class="px-5 py-3 rounded-xl bg-[#C8102E] text-white font-bold text-sm flex items-center gap-2"><i data-lucide="shopping-bag" class="w-4 h-4"></i> භාණ්ඩ පරීක්ෂා කරන්න</a>
-<a href="#packs" class="px-5 py-3 rounded-xl bg-white/15 text-white border border-white/30 font-bold text-sm flex items-center gap-2"><i data-lucide="package" class="w-4 h-4 text-[#F5A623]"></i> සහන මලු බලන්න</a>
-</div>
-</div>
-<div class="hidden lg:flex justify-center">
-<div class="w-full max-w-md rounded-3xl bg-white/10 border border-white/15 p-8 text-center space-y-4 backdrop-blur">
-<img src="logo.png" alt="ලංකා සතොස" class="w-28 h-28 rounded-full object-cover border-4 border-[#F5A623] mx-auto shadow-lg bg-white" />
-<div class="text-white font-extrabold text-2xl">ලංකා සතොස</div>
-<div class="text-[#F5A623] font-semibold text-sm">පදවිය • අනුරාධපුර • ජාතියේ මිල තීරක</div>
-<div class="grid grid-cols-2 gap-3 pt-2 text-left">
-<div class="bg-black/25 rounded-xl p-3 text-xs text-gray-200"><div class="font-bold text-white">450+</div><div>ශාඛා ජාලය</div></div>
-<div class="bg-black/25 rounded-xl p-3 text-xs text-gray-200"><div class="font-bold text-[#F5A623]">1998</div><div>ක්ෂණික ඇමතුම්</div></div>
-</div>
-</div>
-</div>
-</div>
-</section>
+      <nav class="hidden md:flex items-center gap-5 text-sm font-semibold text-slate-600">
+        <a href="#products" class="hover:text-sathosa" data-si="භාණ්ඩ" data-en="Products">භාණ්ඩ</a>
+        <a href="#history" class="hover:text-sathosa" data-si="ඉතිහාසය" data-en="History">ඉතිහාසය</a>
+        <a href="#winners" class="hover:text-sathosa" data-si="දිනුම් ඇදීම්" data-en="Winners">දිනුම් ඇදීම්</a>
+        <a href="#contact" class="hover:text-sathosa" data-si="සම්බන්ධතා" data-en="Contact">සම්බන්ධතා</a>
+      </nav>
 
-<!-- HIGHLIGHTS -->
-<section class="bg-white border-b">
-<div class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4">
-<div class="flex items-center gap-3 p-3 rounded-xl bg-[#FFF7E6] border"><div class="w-10 h-10 rounded-lg bg-red-100 text-[#C8102E] flex items-center justify-center"><i data-lucide="store" class="w-5 h-5"></i></div><div><div class="font-bold text-sm">ශාඛා 450+ ජාලය</div><div class="text-xs text-gray-600">දිවයින පුරා සේවය</div></div></div>
-<div class="flex items-center gap-3 p-3 rounded-xl bg-[#FFF7E6] border"><div class="w-10 h-10 rounded-lg bg-red-100 text-[#C8102E] flex items-center justify-center"><i data-lucide="tag" class="w-5 h-5"></i></div><div><div class="font-bold text-sm">සාධාරණ සහන මිල</div><div class="text-xs text-gray-600">මිල පාලනය</div></div></div>
-<div class="flex items-center gap-3 p-3 rounded-xl bg-[#FFF7E6] border"><div class="w-10 h-10 rounded-lg bg-red-100 text-[#C8102E] flex items-center justify-center"><i data-lucide="sprout" class="w-5 h-5"></i></div><div><div class="font-bold text-sm">දේශීය නිෂ්පාදන</div><div class="text-xs text-gray-600">සුළු හා මධ්‍ය ව්‍යවසාය</div></div></div>
-<div class="flex items-center gap-3 p-3 rounded-xl bg-[#FFF7E6] border"><div class="w-10 h-10 rounded-lg bg-red-100 text-[#C8102E] flex items-center justify-center"><i data-lucide="headphones" class="w-5 h-5"></i></div><div><div class="font-bold text-sm">ක්ෂණික ඇමතුම් 1998</div><div class="text-xs text-gray-600">පාරිභෝගික සහාය</div></div></div>
-</div>
-</section>
+      <div class="flex items-center gap-2">
+        <button onclick="toggleLang()" id="langBtn"
+                class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-bold hover:bg-slate-100">
+          EN
+        </button>
+        <button onclick="openCart()"
+                class="relative bg-sathosa text-white px-3 py-1.5 rounded-lg text-xs md:text-sm font-bold hover:bg-red-700 flex items-center gap-1.5">
+          <span data-si="කරත්තය" data-en="Cart">කරත්තය</span>
+          <span id="cartCount" class="bg-amber-400 text-slate-900 rounded-full px-1.5 py-0.5 text-[11px] font-extrabold">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<!-- PACKS -->
-<section id="packs" class="max-w-7xl mx-auto px-4 py-12">
-<h2 class="text-2xl sm:text-3xl font-extrabold mb-2">පවුලේ සහන මලු සහ නැවුම් නිෂ්පාදන</h2>
-<p class="text-xs text-gray-500 mb-6">* මෙහි දැක්වෙන මිල ගණන් නියැදි මිල ගණන් (LKR) වේ.</p>
-<div class="grid md:grid-cols-2 gap-6">
-<div class="bg-white rounded-2xl overflow-hidden border shadow-sm flex flex-col sm:flex-row">
-<div class="sm:w-48 bg-gradient-to-br from-red-600 to-amber-500 flex items-center justify-center p-8"><i data-lucide="shopping-bag" class="w-16 h-16 text-white"></i></div>
-<div class="p-6 flex-1 flex flex-col justify-between">
-<div>
-<span class="text-xs font-bold bg-red-50 text-[#C8102E] px-2.5 py-0.5 rounded-full">ජනප්‍රිය පැකේජය</span>
-<h3 class="text-xl font-bold mt-2">පවුලේ අත්‍යවශ්‍ය වියළි ආහාර මල්ල</h3>
-<p class="text-sm text-gray-600 mt-2">නාඩු සහල් 5kg, පරිප්පු 1kg, සීනි 1kg, පොල් තෙල් 750ml, තේ කොළ 200g සහ කුළුබඩු.</p>
-</div>
-<div class="mt-5 flex justify-between items-center pt-4 border-t">
-<div><div class="text-xs text-gray-500">නියැදි මිල</div><div class="text-lg font-extrabold text-[#C8102E]">Rs. 3,450</div></div>
-<button data-add-id="pack_dry" class="px-4 py-2 rounded-xl bg-[#C8102E] text-white text-sm font-semibold flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i> එකතු කරන්න</button>
-</div>
-</div>
-</div>
-<div class="bg-white rounded-2xl overflow-hidden border shadow-sm flex flex-col sm:flex-row">
-<div class="sm:w-48 bg-gradient-to-br from-emerald-600 to-lime-500 flex items-center justify-center p-8"><i data-lucide="apple" class="w-16 h-16 text-white"></i></div>
-<div class="p-6 flex-1 flex flex-col justify-between">
-<div>
-<span class="text-xs font-bold bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full">ගොවිපලෙන් කෙලින්ම</span>
-<h3 class="text-xl font-bold mt-2">පදවිය නැවුම් එළවළු සහ පලතුරු මල්ල</h3>
-<p class="text-sm text-gray-600 mt-2">ප්‍රදේශයේ ගොවීන්ගෙන් නැවුම් එළවළු වර්ග 5ක්, රතු ලූනු, අමු මිරිස් සහ පලතුරු.</p>
-</div>
-<div class="mt-5 flex justify-between items-center pt-4 border-t">
-<div><div class="text-xs text-gray-500">නියැදි මිල</div><div class="text-lg font-extrabold text-[#C8102E]">Rs. 1,650</div></div>
-<button data-add-id="pack_fresh" class="px-4 py-2 rounded-xl bg-[#C8102E] text-white text-sm font-semibold flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i> එකතු කරන්න</button>
-</div>
-</div>
-</div>
-</div>
-</section>
+  <!-- Hero -->
+  <section id="home" class="bg-gradient-to-br from-[#A60C25] via-[#C8102E] to-[#7F091B] text-white">
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-16 grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <span class="inline-block bg-amber-400 text-slate-900 text-xs font-extrabold px-3 py-1 rounded-full mb-4"
+              data-si="ආරම්භය: 2021 නොවැම්බර් 18" data-en="Established: 18 November 2021">
+          ආරම්භය: 2021 නොවැම්බර් 18
+        </span>
+        <h1 class="text-3xl md:text-5xl font-extrabold leading-tight mb-4"
+            data-si="ලංකා සතොස — පදවිය ශාඛාව" data-en="Lanka Sathosa — Padaviya Outlet">
+          ලංකා සතොස — පදවිය ශාඛාව
+        </h1>
+        <p class="text-red-100 text-sm md:text-base mb-6 leading-relaxed"
+           data-si="පදවිය ජනතාවට උසස් තත්ත්වයේ අත්‍යවශ්‍ය ආහාර ද්‍රව්‍ය සාධාරණ මිලකට, විශ්වාසයෙන් සහ පහසුවෙන් ලබා දෙන රාජ්‍ය සිල්ලර අලෙවි ජාලයේ පදවිය ශාඛාව."
+           data-en="Serving the Padaviya community with essential food commodities at fair prices, backed by Sri Lanka's trusted state-owned retail network.">
+          පදවිය ජනතාවට උසස් තත්ත්වයේ අත්‍යවශ්‍ය ආහාර ද්‍රව්‍ය සාධාරණ මිලකට, විශ්වාසයෙන් සහ පහසුවෙන් ලබා දෙන රාජ්‍ය සිල්ලර අලෙවි ජාලයේ පදවිය ශාඛාව.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#products" class="bg-amber-400 text-slate-900 font-extrabold px-5 py-2.5 rounded-xl text-sm hover:bg-amber-300"
+             data-si="භාණ්ඩ බලන්න" data-en="Browse Products">භාණ්ඩ බලන්න</a>
+          <a href="#winners" class="bg-white/15 border border-white/30 text-white font-bold px-5 py-2.5 rounded-xl text-sm hover:bg-white/25"
+             data-si="දිනුම් ඇදීම් ගැලරිය" data-en="Winners Gallery">දිනුම් ඇදීම් ගැලරිය</a>
+        </div>
+      </div>
 
-<!-- PRODUCTS -->
-<section id="products" class="bg-white border-y py-12">
-<div class="max-w-7xl mx-auto px-4">
-<div class="flex flex-col md:flex-row justify-between gap-4 mb-6">
-<div><h2 class="text-2xl sm:text-3xl font-extrabold">අත්‍යවශ්‍ය භාණ්ඩ පරීක්ෂා කරන්න</h2></div>
-<div class="relative w-full md:w-80">
-<i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-<input id="searchInput" type="text" placeholder="භාණ්ඩ සොයන්න..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#C8102E]/30 text-sm" />
-</div>
-</div>
-<div id="categoryTabs" class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-6"></div>
-<div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-<div id="emptyState" class="hidden text-center py-12 text-gray-600 font-medium">ඔබ සෙවූ භාණ්ඩය හමු නොවීය.</div>
-</div>
-</section>
+      <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl p-6 text-center">
+        <img src="images/logo.jpg" alt="Lanka Sathosa Logo" class="w-24 h-24 mx-auto rounded-full object-cover border-4 border-amber-400 shadow-lg mb-4"
+             onerror="this.style.display='none';" />
+        <div class="text-lg font-extrabold text-amber-300 mb-1" data-si="Cash on Delivery (COD) පහසුකම" data-en="Cash on Delivery (COD) Available">
+          Cash on Delivery (COD) පහසුකම
+        </div>
+        <p class="text-xs md:text-sm text-red-100 mb-4"
+           data-si="භාණ්ඩ ලැබුණු පසු මුදල් ගෙවන්න හෝ පදවිය ශාඛාවෙන් කෙළින්ම ලබාගන්න."
+           data-en="Pay cash when delivered or pick up directly at the Padaviya outlet.">
+          භාණ්ඩ ලැබුණු පසු මුදල් ගෙවන්න හෝ පදවිය ශාඛාවෙන් කෙළින්ම ලබාගන්න.
+        </p>
+        <div class="grid grid-cols-3 gap-2 text-center bg-black/20 rounded-xl p-3">
+          <div>
+            <div class="text-amber-300 font-extrabold text-lg">450+</div>
+            <div class="text-[11px] text-red-100" data-si="ශාඛා" data-en="Outlets">ශාඛා</div>
+          </div>
+          <div>
+            <div class="text-amber-300 font-extrabold text-lg">2021</div>
+            <div class="text-[11px] text-red-100" data-si="පදවිය" data-en="Padaviya">පදවිය</div>
+          </div>
+          <div>
+            <div class="text-amber-300 font-extrabold text-lg">1998</div>
+            <div class="text-[11px] text-red-100" data-si="හොට්ලයින්" data-en="Hotline">හොට්ලයින්</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<!-- ABOUT -->
-<section id="about" class="max-w-7xl mx-auto px-4 py-12">
-<div class="grid lg:grid-cols-3 gap-6">
-<div class="lg:col-span-2 bg-white rounded-2xl p-6 border space-y-6">
-<h2 class="text-2xl font-extrabold">ජනතාව වෙනුවෙන් කැපවුණු රාජ්‍ය සිල්ලර වෙළඳ ජාලය</h2>
-<p class="text-gray-600 text-sm sm:text-base leading-relaxed">2005 වසරේදී ආරම්භ කරන ලද ලංකා සතොස සමාගම, ශ්‍රී ලංකාවේ විශාලතම රාජ්‍ය සිල්ලර වෙළඳ ජාලයයි. පදවිය ශාඛාව හරහා ගුණාත්මක අත්‍යවශ්‍ය ආහාර ද්‍රව්‍ය සාධාරණ මිලට ලබා දීම අපගේ අරමුණයි.</p>
-<div class="grid sm:grid-cols-2 gap-4">
-<div class="p-4 rounded-xl bg-red-50 border border-red-100">
-<div class="font-bold text-[#C8102E] flex gap-2 items-center"><i data-lucide="eye" class="w-4 h-4"></i> අපගේ දැක්ම</div>
-<p class="text-sm text-gray-700 mt-1">අත්‍යවශ්‍ය ආහාර ද්‍රව්‍යවල මිල තීරකයා (Price Setter) බවට පත්වීම.</p>
-</div>
-<div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
-<div class="font-bold text-amber-800 flex gap-2 items-center"><i data-lucide="target" class="w-4 h-4"></i> අපගේ මෙහෙවර</div>
-<p class="text-sm text-gray-700 mt-1">ජීවන වියදම අඩු කිරීම, ආහාර සුරක්ෂිතතාව තහවුරු කිරීම සහ දේශීය ව්‍යවසායකයින් සම්බන්ධ කිරීම.</p>
-</div>
-</div>
-</div>
-<div class="bg-gray-900 text-white rounded-2xl p-6 flex flex-col justify-between space-y-6">
-<div>
-<h3 class="text-xl font-bold">ලංකා සතොස — පදවිය</h3>
-<ul class="space-y-3 text-sm text-gray-300 mt-4">
-<li class="flex gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-[#F5A623] shrink-0"></i> පදවිය නගරය, අනුරාධපුර දිස්ත්‍රික්කය</li>
-<li class="flex gap-3"><i data-lucide="phone" class="w-4 h-4 text-[#F5A623] shrink-0"></i> ක්ෂණික ඇමතුම්: 1998</li>
-<li class="flex gap-3"><i data-lucide="mail" class="w-4 h-4 text-[#F5A623] shrink-0"></i> info@lankasathosa.org</li>
-<li class="flex gap-3"><i data-lucide="landmark" class="w-4 h-4 text-[#F5A623] shrink-0"></i> ප්‍රධාන කාර්යාලය: අංක 27, වොක්ෂෝල් වීදිය, කොළඹ 02</li>
-</ul>
-</div>
-<a href="
+  <!-- Products -->
+  <section id="products" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900" data-si="අත්‍යවශ්‍ය භාණ්ඩ නාමාවලිය" data-en="Essential Products Catalog">
+          අත්‍යවශ්‍ය භාණ්ඩ නාමාවලිය
+        </h2>
+        <p class="text-xs md:text-sm text-slate-500 mt-1"
+           data-si="* පහත මිල ගණන් ආදර්ශන නියැදි මිල ගණන් (LKR) වේ."
+           data-en="* Prices shown below are sample reference prices (LKR).">
+          * පහත මිල ගණන් ආදර්ශන නියැදි මිල ගණන් (LKR) වේ.
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <input id="searchInput" oninput="renderProducts()" type="text"
+               placeholder="භාණ්ඩ සොයන්න..."
+               class="border border-slate-300 rounded-xl px-3 py-2 text-sm w-48 md:w-64 focus:outline-none focus:ring-2 focus:ring-red-500" />
+        <select id="catFilter" onchange="renderProducts()"
+                class="border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-red-500">
+          <option value="all" data-si="සියල්ල" data-en="All">සියල්ල</option>
+          <option value="rice" data-si="සහල් / පිටි" data-en="Rice / Flour">සහල් / පිටි</option>
+          <option value="grocery" data-si="සිල්ලර" data-en="Grocery">සිල්ලර</option>
+          <option value="fresh" data-si="එළවළු / පැක්" data-en="Fresh / Packs">එළවළු / පැක්</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- History -->
+  <section id="history" class="bg-white border-y border-slate-200 py-12">
+    <div id="about" class="max-w-6xl mx-auto px-4">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 text-center mb-2"
+          data-si="අපේ ඉතිහාසය" data-en="Our History">අපේ ඉතිහාසය</h2>
+      <p class="text-sm text-slate-500 text-center max-w-2xl mx-auto mb-8"
+         data-si="දිවයින පුරා ජනතාවට ආහාර සුරක්ෂිතතාවය ලබා දෙන ලංකා සතොස ආයතනයේ ගමන් මග සහ පදවිය ශාඛාව."
+         data-en="The journey of Lanka Sathosa Limited and the Padaviya outlet.">
+        දිවයින පුරා ජනතාවට ආහාර සුරක්ෂිතතාවය ලබා දෙන ලංකා සතොස ආයතනයේ ගමන් මග සහ පදවිය ශාඛාව.
+      </p>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-sathosa font-extrabold text-xl mb-1">2005</div>
+          <h3 class="font-bold text-slate-900 mb-2" data-si="ලංකා සතොස ආරම්භය" data-en="Lanka Sathosa Established">ලංකා සතොස ආරම්භය</h3>
+          <p class="text-sm text-slate-600 leading-relaxed"
+             data-si="වෙළෙඳ අමාත්‍යාංශය යටතේ අත්‍යවශ්‍ය ආහාර මිල පාලනය කිරීම සහ ජනතාවට සහන සැලසීම සඳහා පිහිටුවන ලදී."
+             data-en="Founded under the Ministry of Trade to ensure affordable essential food prices across Sri Lanka.">
+            වෙළෙඳ අමාත්‍යාංශය යටතේ අත්‍යවශ්‍ය ආහාර මිල පාලනය කිරීම සහ ජනතාවට සහන සැලසීම සඳහා පිහිටුවන ලදී.
+          </p>
+        </div>
+
+        <div class="bg-red-50 border-2 border-sathosa rounded-2xl p-6 shadow-sm">
+          <div class="text-sathosa font-extrabold text-xl mb-1">2021 / 11 / 18</div>
+          <h3 class="font-bold text-slate-900 mb-2" data-si="පදවිය ශාඛාව විවෘත කිරීම" data-en="Padaviya Outlet Opened">පදවිය ශාඛාව විවෘත කිරීම</h3>
+          <p class="text-sm text-slate-700 leading-relaxed"
+             data-si="අනුරාධපුර දිස්ත්‍රික්කයේ පදවිය ප්‍රදේශයේ ජනතාව වෙනුවෙන් 2021 නොවැම්බර් 18 වන දින පදවිය ශාඛාව ආරම්භ කරන ලදී."
+             data-en="Officially opened on 18 November 2021 to serve families across the Padaviya region in Anuradhapura District.">
+            අනුරාධපුර දිස්ත්‍රික්කයේ පදවිය ප්‍රදේශයේ ජනතාව වෙනුවෙන් 2021 නොවැම්බර් 18 වන දින පදවිය ශාඛාව ආරම්භ කරන ලදී.
+          </p>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6">
+          <div class="text-sathosa font-extrabold text-xl mb-1" data-si="අද" data-en="Today">අද</div>
+          <h3 class="font-bold text-slate-900 mb-2" data-si="450+ ශාඛා ජාලය" data-en="450+ Outlet Network">450+ ශාඛා ජාලය</h3>
+          <p class="text-sm text-slate-600 leading-relaxed"
+             data-si="සේවකයන් 4,500කට වැඩි පිරිසක් සමඟ දිවයින පුරා ශාඛා 450+ හරහා අඛණ්ඩ සේවාවක් සපයයි."
+             data-en="Operating 450+ outlets islandwide with over 4,500 employees delivering reliable service daily.">
+            සේවකයන් 4,500කට වැඩි පිරිසක් සමඟ දිවයින පුරා ශාඛා 450+ හරහා අඛණ්ඩ සේවාවක් සපයයි.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lucky Draws & Prize Winners Gallery (No Upload Buttons) -->
+  <section id="winners" class="max-w-6xl mx-auto px-4 py-12">
+    <div class="text-center mb-8">
+      <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900"
+          data-si="දිනුම් ඇදීම් හා ත්‍යාග ප්‍රදාන ගැලරිය" data-en="Lucky Draws & Prize Winners Gallery">
+        දිනුම් ඇදීම් හා ත්‍යාග ප්‍රදාන ගැලරිය
+      </h2>
+      <p class="text-sm text-slate-500 mt-1"
+         data-si="පදවිය ශාඛාවේ විවිධ දිනුම් ඇදීම් වලින් ජයග්‍රහණය කළ පාරිභෝගිකයින්ට ත්‍යාග පිරිනැමූ අවස්ථා."
+         data-en="Memorable moments of prize presentations to lucky draw winners at our Padaviya outlet.">
+        පදවිය ශාඛාවේ විවිධ දිනුම් ඇදීම් වලින් ජයග්‍රහණය කළ පාරිභෝගිකයින්ට ත්‍යාග පිරිනැමූ අවස්ථා.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="winnersGrid"></div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer id="contact" class="bg-slate-900 text-slate-300 py-10">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-3 gap-6 text-sm">
+      <div>
+        <div class="text-white font-extrabold text-lg mb-2" data-si="ලංකා සතොස — පදවිය ශාඛාව" data-en="Lanka Sathosa — Padaviya">
+          ලංකා සතොස — පදවිය ශාඛාව
+        </div>
+        <p class="text-slate-400 text-xs leading-relaxed">
+          44020440 Lanka Sathosa Limited - Padaviya Outlet<br/>
+          Anuradhapura District, North Central Province<br/>
+          Opened: 2021/11/18
+        </p>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-2" data-si="නිල සම්බන්ධතා" data-en="Official Contact">නිල සම්බන්ධතා</div>
+        <p class="text-xs text-slate-400 space-y-1">
+          Hotline: <strong class="text-amber-400">1998</strong><br/>
+          Email: info@lankasathosa.org<br/>
+          Web: <a href="https://lankasathosa.org" target="_blank" class="underline hover:text-white">lankasathosa.org</a>
+        </p>
+      </div>
+      <div>
+        <div class="text-white font-bold mb-2" data-si="ප්‍රධාන කාර්යාලය" data-en="Head Office">ප්‍රධාන කාර්යාලය</div>
+        <p class="text-xs text-slate-400">
+          No. 27, Sathosa Secretariat Building,<br/>
+          Vauxhall Street, Colombo 02, Sri Lanka.
+        </p>
+      </div>
+    </div>
+    <div class="text-center text-xs text-slate-500 mt-8 pt-4 border-t border-slate-800">
+      © 2026 Lanka Sathosa — Padaviya Outlet (University Demo Project)
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/50" onclick="closeCart()"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <div class="p-4 border-b flex items-center justify-between bg-sathosa text-white">
+        <h3 class="font-extrabold text-base" data-si="ඇණවුම් කරත්තය (COD / Pickup)" data-en="Shopping Cart (COD / Pickup)">
+          ඇණවුම් කරත්තය (COD / Pickup)
+        </h3>
+        <button onclick="closeCart()" class="text-2xl leading-none font-bold">&times;</button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="border-t p-4 bg-slate-50 space-y-3">
+        <div class="flex justify-between font-extrabold text-base">
+          <span data-si="මුළු එකතුව" data-en="Total">මුළු එකතුව</span>
+          <span id="cartTotal" class="text-sathosa">Rs. 0</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+          <button type="button" onclick="setOrderMode('COD')" id="modeCOD"
+                  class="py-2 rounded-lg border-2 border-sathosa bg-red-50 text-sathosa">
+            Cash on Delivery
+          </button>
+          <button type="button" onclick="setOrderMode('PICKUP')" id="modePickup"
+                  class="py-2 rounded-lg border border-slate-300 bg-white text-slate-600">
+            Branch Pickup
+          </button>
+        </div>
+
+        <input id="custName" type="text" placeholder="ඔබේ නම / Your Name"
+               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <input id="custPhone" type="tel" placeholder="දුරකථන අංකය / Phone (07X...)"
+               class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        <textarea id="custAddr" rows="2" placeholder="ලිපිනය / Delivery Address (COD සඳහා)"
+                  class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm"></textarea>
+
+        <button onclick="placeOrder()"
+                class="w-full bg-sathosa text-white font-extrabold py-2.5 rounded-xl hover:bg-red-700 text-sm"
+                data-si="ඇණවුම තහවුරු කරන්න" data-en="Confirm Order">
+          ඇණවුම තහවුරු කරන්න
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/60">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+      <div class="w-12 h-12 rounded-full bg-green-100 text-green-700 font-extrabold text-2xl flex items-center justify-center mx-auto mb-3">✓</div>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-1" data-si="ඇණවුම සාර්ථකයි!" data-en="Order Placed!">ඇණවුම සාර්ථකයි!</h3>
+      <p class="text-xs text-slate-500 mb-3" id="receiptRef"></p>
+      <div id="receiptBody" class="text-left text-xs bg-slate-50 rounded-xl p-3 mb-4 space-y-1"></div>
+      <button onclick="document.getElementById('receiptModal').classList.add('hidden'); document.getElementById('receiptModal').classList.remove('flex');"
+              class="w-full bg-sathosa text-white font-bold py-2 rounded-xl text-sm">හරි / Close</button>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85" onclick="this.classList.add('hidden'); this.classList.remove('flex');">
+    <img id="lightboxImg" src="" alt="Prize Winner" class="max-h-[85vh] max-w-full rounded-xl shadow-2xl" />
+  </div>
+
+  <script>
+    let lang = 'si';
+    let orderMode = 'COD';
+    let cart = {};
+
+    const products = [
+      { id: 'nadu_5kg', cat: 'rice', si: 'සුදු නාඩු සහල් (5kg)', en: 'White Nadu Rice (5kg)', price: 1150, img: 'images/nadu.jpg' },
+      { id: 'samba_5kg', cat: 'rice', si: 'කීරි සම්බා සහල් (5kg)', en: 'Keeri Samba Rice (5kg)', price: 1350, img: 'images/samba.jpg' },
+      { id: 'flour_1kg', cat: 'rice', si: 'තිරිඟු පිටි (1kg)', en: 'Wheat Flour (1kg)', price: 240, img: 'images/flour.jpg' },
+      { id: 'dhal_1kg', cat: 'grocery', si: 'රතු පරිප්පු (1kg)', en: 'Red Lentils / Dhal (1kg)', price: 320, img: 'images/dhal.jpg' },
+      { id: 'sugar_1kg', cat: 'grocery', si: 'සුදු සීනි (1kg)', en: 'White Sugar (1kg)', price: 280, img: 'images/sugar.jpg' },
+      { id: 'oil_750ml', cat: 'grocery', si: 'පිරිසිදු පොල්තෙල් (750ml)', en: 'Pure Coconut Oil (750ml)', price: 650, img: 'images/oil.jpg' },
+      { id: 'sprats_250g', cat: 'grocery', si: 'වියළි හාල්මැස්සන් (250g)', en: 'Dried Sprats (250g)', price: 420, img: 'images/sprats.jpg' },
+      { id: 'tea_200g', cat: 'grocery', si: 'සතොස තේ කොළ (200g)', en: 'Sathosa Ceylon Tea (200g)', price: 390, img: 'images/tea.jpg' },
+      { id: 'milk_400g', cat: 'grocery', si: 'කිරිපිටි (400g)', en: 'Full Cream Milk Powder (400g)', price: 1050, img: 'images/milk.jpg' },
+      { id: 'soap_pack', cat: 'grocery', si: 'රෙදි සෝදන සබන් (4)', en: 'Laundry Soap Pack (4 bars)', price: 540, img: 'images/soap.jpg' },
+      { id: 'onions_1kg', cat: 'fresh', si: 'රතු ළූණු (1kg)', en: 'Red Onions (1kg)', price: 460, img: 'images/onions.jpg' },
+      { id: 'potato_1kg', cat: 'fresh', si: 'අර්තාපල් (1kg)', en: 'Potatoes (1kg)', price: 380, img: 'images/potato.jpg' },
+      { id: 'pack_dry', cat: 'fresh', si: 'පවුලේ වියළි ආහාර පැක්', en: 'Family Dry Ration Pack', price: 3450, img: 'images/dry_pack.jpg' },
+      { id: 'pack_fresh', cat: 'fresh', si: 'නැවුම් එළවළු පැක්', en: 'Fresh Produce Basket', price: 1650, img: 'images/fresh_pack.jpg' }
+    ];
+
+    const winners = [
+      { img: 'images/winner1.jpg', si: 'ප්‍රධාන දිනුම් ඇදීම — ත්‍යාග ප්‍රදානය', en: 'Grand Lucky Draw — Prize Handover' },
+      { img: 'images/winner2.jpg', si: 'දිනුම් ඇදීමේ ජයග්‍රාහී අවස්ථාව 2', en: 'Lucky Draw Winner Moment 2' },
+      { img: 'images/winner3.jpg', si: 'දිනුම් ඇදීමේ ජයග්‍රාහී අවස්ථාව 3', en: 'Lucky Draw Winner Moment 3' },
+      { img: 'images/winner4.jpg', si: 'දිනුම් ඇදීමේ ජයග්‍රාහී අවස්ථාව 4', en: 'Lucky Draw Winner Moment 4' },
+      { img: 'images/winner5.jpg', si: 'දිනුම් ඇදීමේ ජයග්‍රාහී අවස්ථාව 5', en: 'Lucky Draw Winner Moment 5' },
+      { img: 'images/winner6.jpg', si: 'දිනුම් ඇදීමේ ජයග්‍රාහී අවස්ථාව 6', en: 'Lucky Draw Winner Moment 6' }
+    ];
+
+    function renderProducts() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const cat = document.getElementById('catFilter').value;
+      const filtered = products.filter(p => (cat === 'all' || p.cat === cat) && (p.si.toLowerCase().includes(q) || p.en.toLowerCase().includes(q)));
+      document.getElementById('productGrid').innerHTML = filtered.map(p => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+          <div class="h-36 bg-slate-100 relative overflow-hidden">
+            <img src="${p.img}" alt="${p[lang]}" class="w-full h-full object-cover"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden absolute inset-0 flex items-center justify-center text-sathosa font-extrabold text-xs bg-red-50">LANKA SATHOSA</div>
+          </div>
+          <div class="p-3.5 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="font-bold text-slate-900 text-sm mb-1">${p[lang]}</div>
+              <div class="text-sathosa font-extrabold text-base">Rs. ${p.price.toLocaleString()}</div>
+            </div>
+            <button onclick="addToCart('${p.id}')" class="mt-3 w-full bg-sathosa text-white text-xs font-bold py-2 rounded-xl hover:bg-red-700">
+              ${lang === 'si' ? '+ කරත්තයට එක් කරන්න' : '+ Add to Cart'}
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderWinners() {
+      document.getElementById('winnersGrid').innerHTML = winners.map(w => `
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm cursor-pointer group"
+             onclick="openLightbox('${w.img}')">
+          <div class="h-60 bg-slate-100 overflow-hidden relative">
+            <img src="${w.img}" alt="${w[lang]}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-300"
+                 onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+            <div class="hidden absolute inset-0 flex items-center justify-center text-xs text-slate-500 p-4 text-center">
+              ${w.img}
+            </div>
+          </div>
+          <div class="p-3 font-bold text-sm text-slate-800 text-center">${w[lang]}</div>
+        </div>
+      `).join('');
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      const m = document.getElementById('lightboxModal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      const count = entries.reduce((s, [, q]) => s + q, 0);
+      document.getElementById('cartCount').textContent = count;
+      let total = 0;
+      const html = entries.length ? entries.map(([id, q]) => {
+        const p = products.find(x => x.id === id);
+        total += p.price * q;
+        return `
+          <div class="flex items-center justify-between gap-2 bg-slate-50 border rounded-xl p-2.5">
+            <div class="text-xs">
+              <div class="font-bold text-slate-900">${p[lang]}</div>
+              <div class="text-sathosa font-bold">Rs. ${(p.price * q).toLocaleString()}</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeQty('${id}', -1)" class="w-6 h-6 rounded bg-slate-200 font-bold">-</button>
+              <span class="text-xs font-bold w-5 text-center">${q}</span>
+              <button onclick="changeQty('${id}', 1)" class="w-6 h-6 rounded bg-sathosa text-white font-bold">+</button>
+            </div>
+          </div>`;
+      }).join('') : `<p class="text-sm text-slate-400 text-center py-8">${lang === 'si' ? 'කරත්තය හිස්ය' : 'Your cart is empty'}</p>`;
+      document.getElementById('cartItems').innerHTML = html;
+      document.getElementById('cartTotal').textContent = 'Rs. ' + total.toLocaleString();
+    }
+
+    function setOrderMode(mode) {
+      orderMode = mode;
+      document.getElementById('modeCOD').className = mode === 'COD'
+        ? 'py-2 rounded-lg border-2 border-sathosa bg-red-50 text-sathosa'
+        : 'py-2 rounded-lg border border-slate-300 bg-white text-slate-600';
+      document.getElementById('modePickup').className = mode === 'PICKUP'
+        ? 'py-2 rounded-lg border-2 border-sathosa bg-red-50 text-sathosa'
+        : 'py-2 rounded-lg border border-slate-300 bg-white text-slate-600';
+      document.getElementById('custAddr').classList.toggle('hidden', mode === 'PICKUP');
+    }
+
+    function placeOrder() {
+      const entries = Object.entries(cart);
+      if (!entries.length) return alert(lang === 'si' ? 'පළමුව භාණ්ඩ එක් කරන්න!' : 'Add items first!');
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const addr = document.getElementById('custAddr').value.trim();
+      if (!name || !phone || (orderMode === 'COD' && !addr)) {
+        return alert(lang === 'si' ? 'කරුණාකර නම, දුරකථන අංකය සහ ලිපිනය සම්පූර්ණ කරන්න.' : 'Please fill in your name, phone, and address.');
+      }
+      const ref = '#LS-' + Math.floor(1000 + Math.random() * 9000);
+      const total = entries.reduce((s, [id, q]) => s + products.find(x => x.id === id).price * q, 0);
+      document.getElementById('receiptRef').textContent = `Order Ref: ${ref} (${orderMode})`;
+      document.getElementById('receiptBody').innerHTML = `
+        <div><strong>${lang === 'si' ? 'නම' : 'Name'}:</strong> ${name}</div>
+        <div><strong>${lang === 'si' ? 'දුරකථන' : 'Phone'}:</strong> ${phone}</div>
+        ${orderMode === 'COD' ? `<div><strong>${lang === 'si' ? 'ලිපිනය' : 'Address'}:</strong> ${addr}</div>` : `<div><strong>Pickup:</strong> Padaviya Outlet</div>`}
+        <div class="pt-1 border-t font-extrabold text-sathosa">Total: Rs. ${total.toLocaleString()}</div>`;
+      cart = {}; updateCartUI(); closeCart();
+      const rm = document.getElementById('receiptModal'); rm.classList.remove('hidden'); rm.classList.add('flex');
+    }
+
+    function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+    function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+
+    function toggleLang() {
+      lang = lang === 'si' ? 'en' : 'si';
+      document.getElementById('langBtn').textContent = lang === 'si' ? 'EN' : 'සිං';
+      document.querySelectorAll('[data-si]').forEach(el => el.textContent = el.getAttribute('data-' + lang));
+      renderProducts(); renderWinners(); updateCartUI();
+    }
+
+    renderProducts(); renderWinners(); updateCartUI();
+  </script>
+</body>
+</html>
